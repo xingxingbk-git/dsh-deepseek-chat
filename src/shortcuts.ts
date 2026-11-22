@@ -201,6 +201,15 @@ export function shortcutAction(event: ShortcutEventLike, chat: string, harness: 
   return null
 }
 
+/** A key binding maps to a column, not a mode: when the buttons swap sides the
+ * left binding still targets whatever mode is shown on the left. */
+export function shortcutTarget(action: ShortcutAction, switchOrder: 'chat-first' | 'harness-first' = 'chat-first'): ShortcutAction {
+  if (action === 'toggle') return 'toggle'
+  const left: 'chat' | 'harness' = switchOrder === 'harness-first' ? 'harness' : 'chat'
+  const right: 'chat' | 'harness' = left === 'chat' ? 'harness' : 'chat'
+  return action === 'chat' ? left : right
+}
+
 export function shortcutActionLabel(action: ShortcutAction): 'chat' | 'harness' | 'toggle' {
   return action
 }

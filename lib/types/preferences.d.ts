@@ -4,6 +4,7 @@ export declare const WEBSITE_RELEASE_DELAY_MAX = 3600;
 export declare const DEFAULT_WEBSITE_RELEASE_DELAY = 60;
 export interface SwitchPreferences {
     readonly switchStyle: 'text' | 'icon';
+    readonly switchOrder: 'chat-first' | 'harness-first';
     readonly chatLabel: string;
     readonly harnessLabel: string;
     readonly websiteLifetime: WebsiteLifetime;

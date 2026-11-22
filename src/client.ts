@@ -25,7 +25,7 @@ import { createSidebarBinding } from './sidebar-adapter.js'
 import { bindChatSettingsIconSlot, CHAT_SETTINGS_SECTION_ID } from './settings-icon.js'
 import { HOST_ENTRY_ID } from './identity.js'
 import { DEFAULT_SWITCH_PREFERENCES, parseSwitchPreferences, validSwitchPreference, type SwitchPreferences } from './preferences.js'
-import { shouldHandleShortcut, shortcutAction, shortcutPlatform } from './shortcuts.js'
+import { shouldHandleShortcut, shortcutAction, shortcutTarget, shortcutPlatform } from './shortcuts.js'
 import { takeOverDshWebviewShortcuts } from './dsh-new-session.js'
 import type { ConfigForm } from '@deepseek-ai/dsh-client-ui-settings/client'
 
@@ -523,6 +523,7 @@ export function apply(ctx: Context): void {
             || (field==='websiteLifetime' && switchPreferences.websiteLifetime===value)
             || (field==='websiteReleaseDelay' && switchPreferences.websiteReleaseDelay===value)
             || (field==='switchStyle' && switchPreferences.switchStyle===value)
+            || (field==='switchOrder' && switchPreferences.switchOrder===value)
             || (field==='chatLabel' && switchPreferences.chatLabel===value)
             || (field==='harnessLabel' && switchPreferences.harnessLabel===value)
             || (field==='shortcutEnabled' && switchPreferences.shortcutEnabled===value)
@@ -655,11 +656,12 @@ export function apply(ctx: Context): void {
         if (shouldHandleShortcut({ enabled: true, modeEnabled: true, capturing,
           composing: event.isComposing, defaultPrevented: event.defaultPrevented })) {
           const action = shortcutAction(event, switchPreferences.shortcutChat, switchPreferences.shortcutHarness)
-          if (action) {
+          const target = action ? shortcutTarget(action, switchPreferences.switchOrder ?? 'chat-first') : null
+          if (target) {
             event.preventDefault()
             event.stopImmediatePropagation()
-            if (action === 'toggle') mode.select(mode.getSnapshot().mode === 'chat' ? 'harness' : 'chat')
-            else mode.select(action)
+            if (target === 'toggle') mode.select(mode.getSnapshot().mode === 'chat' ? 'harness' : 'chat')
+            else mode.select(target)
             return
           }
         }

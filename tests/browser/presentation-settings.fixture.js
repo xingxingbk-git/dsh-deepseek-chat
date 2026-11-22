@@ -2,7 +2,7 @@ import React from 'react'
 import {createRoot} from 'react-dom/client'
 import {flushSync} from 'react-dom'
 import {DshChatChatSettings,DshChatModeSelector,DshChatBrandName,DshChatSettingsIcon,DshChatLeadingControls,useDshChat} from '../../src/ui.tsx'
-import {validSwitchLabel} from '../../src/preferences.ts'
+import {validSwitchLabel,validSwitchPreference} from '../../src/preferences.ts'
 import {attachSidebarAdapter, markBrandVisual} from '../../src/sidebar-adapter.ts'
 
 // Production React/CSS with public primitive API stand-ins; no DSH, site or credentials.
@@ -11,10 +11,10 @@ window.fixtureDone=(async()=>{
  const check=(name,passed)=>results.push({name,passed:!!passed})
  const tick=()=>new Promise(resolve=>setTimeout(resolve,0))
  let failNext=false,hold=null
- let state={mode:'harness',modeEnabled:true,authorizationStatus:'authorized',availabilityMessage:'',accountLabel:null,error:null,desktopAvailable:true,webLoading:false,webError:null,accountStorageKey:null,authorizationGeneration:1,websiteReloadRevision:0,settingsOpen:false,language:'zh-CN',websiteAuthenticationStatus:'signed-in',websiteAuthenticationRevision:0,websiteSessionStatus:'saved',websiteSessionError:null,viewport:null,brandAnchor:null,sidebarAdapted:true,websiteNavigation:{status:'ready',authenticated:true,accountName:'Fixture account',conversations:[],canCreate:true},websiteNavigationRefreshing:false,websiteNavigationRefreshError:null,showWebsiteNavigation:false,switchPreferences:{switchStyle:'text',chatLabel:'CHAT',harnessLabel:'HARNESS',shortcutEnabled:true,shortcutChat:'Tab',shortcutHarness:'Tab'},switchPreferencesStatus:'ready',switchPreferencesPending:false,switchPreferencesError:null}
+ let state={mode:'harness',modeEnabled:true,authorizationStatus:'authorized',availabilityMessage:'',accountLabel:null,error:null,desktopAvailable:true,webLoading:false,webError:null,accountStorageKey:null,authorizationGeneration:1,websiteReloadRevision:0,settingsOpen:false,language:'zh-CN',websiteAuthenticationStatus:'signed-in',websiteAuthenticationRevision:0,websiteSessionStatus:'saved',websiteSessionError:null,viewport:null,brandAnchor:null,sidebarAdapted:true,websiteNavigation:{status:'ready',authenticated:true,accountName:'Fixture account',conversations:[],canCreate:true},websiteNavigationRefreshing:false,websiteNavigationRefreshError:null,showWebsiteNavigation:false,switchPreferences:{switchStyle:'text',switchOrder:'chat-first',chatLabel:'CHAT',harnessLabel:'HARNESS',shortcutEnabled:true,shortcutChat:'Tab',shortcutHarness:'Tab'},switchPreferencesStatus:'ready',switchPreferencesPending:false,switchPreferencesError:null}
  const update=patch=>{state={...state,...patch};flushSync(()=>listeners.forEach(fn=>fn()))}
  const bridge={getSnapshot:()=>state,subscribe:fn=>{listeners.add(fn);return()=>listeners.delete(fn)},setSettingsOpen:()=>{},selectMode:mode=>update({mode}),commandWebsite:cmd=>commands.push(cmd),logoutWebsite:()=>{},refreshAuthorization:()=>{},beginWebsiteSignIn:()=>{},setSwitchPreference:async(field,value)=>{
-  if(field!=='switchStyle' && !validSwitchLabel(value))throw Error('Invalid persistence attempt')
+  if(!validSwitchPreference(field,value))throw Error('Invalid persistence attempt')
   writes.push({field,value})
   if(hold)await hold
   if(failNext){failNext=false;return false}
@@ -145,6 +145,25 @@ window.fixtureDone=(async()=>{
   document.querySelector('#settings').style.width='240px';await tick()
   check('narrow layout keeps inputs and save within card',Array.from(card().querySelectorAll('input,.dsh-chat-label-save,.dsh-chat-style-trigger')).every(el=>el.getBoundingClientRect().right<=card().getBoundingClientRect().right+1))
   check('UI editing never changes website or canonical mode',commands.length===0 && state.mode==='harness')
+  const modeButtons = () => Array.from(document.querySelectorAll('#sidebar-wide .dsh-chat-brand-control .dsh-chat-modes button'))
+  const swapToggle = () => [...document.querySelectorAll('#settings button')].find(button => ['反转按钮位置', 'Reverse button order'].includes(button.getAttribute('aria-label')))
+  const leftOf = button => button.getBoundingClientRect().left
+  check('default mode order keeps CHAT on the left', leftOf(modeButtons()[0]) < leftOf(modeButtons()[1]) && modeButtons()[0].getAttribute('aria-label').includes('CHAT'))
+  check('the switch row offers a swap-order toggle', Boolean(swapToggle()) && swapToggle().getAttribute('aria-pressed') === 'false')
+  const title = [...document.querySelectorAll('#settings h3')].find(node => node.textContent.includes('切换按钮') || /mode switch/i.test(node.textContent))
+  check('the swap-order toggle sits right behind the title text', Boolean(title) && Boolean(swapToggle())
+    && Math.abs(swapToggle().getBoundingClientRect().top - title.getBoundingClientRect().top) <= 8
+    && swapToggle().getBoundingClientRect().left - title.getBoundingClientRect().right < 40)
+  flushSync(() => swapToggle().click()); await tick(); await tick()
+  check('the swap-order toggle persists harness-first', writes.some(entry => entry.field === 'switchOrder' && entry.value === 'harness-first') && state.switchPreferences.switchOrder === 'harness-first')
+  check('the mode buttons swap their visual order', leftOf(modeButtons()[0]) > leftOf(modeButtons()[1]))
+  const labelInputs = () => [...document.querySelectorAll('#settings .dsh-chat-label-input input')]
+  check('the toggle reflects the swapped state', swapToggle().getAttribute('aria-pressed') === 'true')
+  check('the swap icon is rotated 90 degrees', getComputedStyle(swapToggle().querySelector('svg')).transform !== 'none')
+  check('the selected state only changes the icon colour, no filled background',
+    ['transparent', 'rgba(0, 0, 0, 0)'].includes(getComputedStyle(swapToggle()).backgroundColor))
+  flushSync(() => swapToggle().click()); await tick(); await tick()
+  check('turning the toggle off restores chat-first', leftOf(modeButtons()[0]) < leftOf(modeButtons()[1]) && state.switchPreferences.switchOrder === 'chat-first')
   const wide=document.querySelector('#sidebar-wide'),narrow=document.querySelector('#sidebar-narrow'),windows=document.querySelector('#sidebar-windows')
   const host=el=>el.querySelector('.dsh-chat-brand-control-host'),buttons=el=>Array.from(el.querySelectorAll('.dsh-chat-brand-control .dsh-chat-modes button'))
   const widthOf=el=>el.getBoundingClientRect().width

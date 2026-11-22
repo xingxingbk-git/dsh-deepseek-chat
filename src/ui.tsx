@@ -1,6 +1,6 @@
 import { createPortal } from 'react-dom'
 import { createElement, useCallback, useEffect, useId, useLayoutEffect, useRef, useState, useSyncExternalStore } from 'react'
-import { BrandWordmark, IconSearchOutlineRegular, IconCloseFillRegular, IconNewChatOutlineRegular, IconPanelLeftOutlineRegular, IconRefreshOutlineRegular, IconRightUpOutlineRegular, IconWarningOutlineRegular, IconLoadingOutlineRegular, IconEllipsisOutlineRegular, IconEditOutlineRegular, IconPinOutlineRegular, IconShareOutlineRegular, IconTrashOutlineRegular, Menu, Modal, Button, Input, IconChevronDownOutlineRegular, Tooltip, Switch, Toast, ShortcutKeys } from '@deepseek-ai/dsh-client-ui-primitives'
+import { BrandWordmark, IconSearchOutlineRegular, IconCloseFillRegular, IconNewChatOutlineRegular, IconPanelLeftOutlineRegular, IconRefreshOutlineRegular, IconRightUpOutlineRegular, IconWarningOutlineRegular, IconLoadingOutlineRegular, IconEllipsisOutlineRegular, IconEditOutlineRegular, IconPinOutlineRegular, IconShareOutlineRegular, IconTrashOutlineRegular, Menu, Modal, Button, Input, IconChevronDownOutlineRegular, Tooltip, Switch, Toast, ShortcutKeys, IconChevronsUpDownOutlineRegular } from '@deepseek-ai/dsh-client-ui-primitives'
 import type { ComponentType } from 'react'
 import type { StoredEntry } from '@deepseek-ai/dsh-client-ui-slots'
 import type { PropsRuntime } from '@deepseek-ai/dsh-client-ui-slots'
@@ -239,12 +239,12 @@ export function DshChatModeSelector({ bridge, state, compact = false }: DshChatB
     }
   }, [bridge, compact, icon, preferences.chatLabel, preferences.harnessLabel, state.language])
   return <div ref={wrap} className={compact ? 'dsh-chat-mode-compact' : 'dsh-chat-mode-wrap'}>
-    <fieldset ref={group} className="dsh-chat-modes" data-switch-style={preferences.switchStyle} data-custom-labels={preferences.chatLabel!=='CHAT' || preferences.harnessLabel!=='HARNESS'} disabled={!state.modeEnabled} aria-describedby={description}>
+    <fieldset ref={group} className="dsh-chat-modes" data-switch-style={preferences.switchStyle} data-switch-order={preferences.switchOrder === 'harness-first' ? 'harness-first' : 'chat-first'} data-custom-labels={preferences.chatLabel!=='CHAT' || preferences.harnessLabel!=='HARNESS'} disabled={!state.modeEnabled} aria-describedby={description}>
       <legend className="dsh-chat-sr-only">{t("工作模式")}</legend>
-      <button ref={firstButton} type="button" aria-label={t("CHAT 官网聊天模式")} aria-pressed={state.mode === 'chat'} onClick={() => bridge.selectMode('chat')} title={`${preferences.chatLabel} · ${t('CHAT 官网聊天模式')}`}>
+      <button ref={firstButton} type="button" style={{order: preferences.switchOrder === 'harness-first' ? 2 : 1}} aria-label={t("CHAT 官网聊天模式")} aria-pressed={state.mode === 'chat'} onClick={() => bridge.selectMode('chat')} title={`${preferences.chatLabel} · ${t('CHAT 官网聊天模式')}`}>
         {icon ? <DshChatModeChatIcon/> : <span ref={firstLabel} className="dsh-chat-mode-label">{preferences.chatLabel}</span>}
       </button>
-      <button ref={secondButton} type="button" aria-label={t("HARNESS 工作区模式")} aria-pressed={state.mode === 'harness'} onClick={() => bridge.selectMode('harness')} title={`${preferences.harnessLabel} · ${t('HARNESS 工作区模式')}`}>
+      <button ref={secondButton} type="button" style={{order: preferences.switchOrder === 'harness-first' ? 1 : 2}} aria-label={t("HARNESS 工作区模式")} aria-pressed={state.mode === 'harness'} onClick={() => bridge.selectMode('harness')} title={`${preferences.harnessLabel} · ${t('HARNESS 工作区模式')}`}>
         {icon ? <DshChatModeHarnessIcon/> : <span ref={secondLabel} className="dsh-chat-mode-label">{preferences.harnessLabel}</span>}
       </button>
     </fieldset>
@@ -685,7 +685,17 @@ function ChatPresentationSettings({bridge,state}: {bridge:DshChatUIBridge;state:
   const error=saveError || state.switchPreferencesError
   return <div className="dsh-chat-settings-block dsh-chat-presentation-settings" aria-labelledby={headingId}>
     <div className="dsh-chat-preference-row">
-      <h3 id={headingId}>{t('切换按钮')}</h3>
+      <div className="dsh-chat-switch-title">
+        <h3 id={headingId}>{t('切换按钮')}</h3>
+        <Tooltip label={t('反转按钮位置')} delayMs={500}>
+          <button type="button" className="dsh-chat-icon-button dsh-chat-switch-order-button"
+            aria-label={t('反转按钮位置')} aria-pressed={preferences.switchOrder === 'harness-first'}
+            disabled={!enabled || busy}
+            onClick={()=>void bridge.setSwitchPreference?.('switchOrder', preferences.switchOrder === 'harness-first' ? 'chat-first' : 'harness-first')}>
+            <IconChevronsUpDownOutlineRegular size={14} className="dsh-chat-switch-order-icon"/>
+          </button>
+        </Tooltip>
+      </div>
       <div className="dsh-chat-preference-select">
         <Menu open={menuOpen && enabled && !busy} {...{ portal: true, minWidthFromAnchor: true, autoFocus: true }} align="end"
           className="dsh-chat-style-menu" selectedId={preferences.switchStyle}
@@ -700,7 +710,7 @@ function ChatPresentationSettings({bridge,state}: {bridge:DshChatUIBridge;state:
     {preferences.switchStyle==='text' && <>
       <hr className="dsh-chat-preference-divider"/>
       <form className="dsh-chat-preference-labels" onSubmit={event=>{event.preventDefault();void save()}}>
-        {(['chatLabel','harnessLabel'] as const).map(field=><div key={field} className="dsh-chat-label-editor" data-invalid={!validSwitchLabel(draft[field])}>
+        {(preferences.switchOrder === 'harness-first' ? (['harnessLabel','chatLabel'] as const) : (['chatLabel','harnessLabel'] as const)).map(field=><div key={field} className="dsh-chat-label-editor" data-invalid={!validSwitchLabel(draft[field])}>
           <Input className="dsh-chat-label-input" type="text" value={draft[field]} maxLength={40} style={{paddingInlineEnd:52}}
             aria-label={t(field==='chatLabel' ? 'CHAT 按钮文案' : 'HARNESS 按钮文案')} aria-invalid={!validSwitchLabel(draft[field])}
             disabled={!enabled} onChange={event=>{const value=event.target.value;setDraft(current=>({...current,[field]:value}))}}

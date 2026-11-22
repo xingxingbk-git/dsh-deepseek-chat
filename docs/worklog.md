@@ -6,6 +6,30 @@
 
 rc.3 把新会话按钮包进 newSessionRow 并由 `sidebar.session.action`（hoc）渲染；旧 adapter 按钮分支失效（兼容提示 + CHAT 按钮走 HARNESS）。修复：注册 `sidebar.session.action` HOC（需带官方 required `id`；CHAT 消费点击开官网新会话、HARNESS 透传、display:contents 不破布局）+ adapter rc.3 分支接管 newSessionRow 内按钮（DOM 兜底）。sidebar-022 70、sidebar-rows 53，全部门禁/构建40产物通过；候选 02dd23a0d4ea（247529bytes/48文件）已装 desktop。未提交/未推送。
 
+## 2026-11-22 快捷键改为位置语义
+
+撤销快捷键字段顺序交换：左列固定左侧快捷键、右列固定右侧快捷键（键位设置不变）；动作按位置——未反转左键→CHAT/右键→HARNESS，反转后左键→HARNESS/右键→CHAT。新增 shortcutTarget 纯函数 + 单测；shortcut-capture 固定顺序断言；全部门禁/构建 39 产物；候选 6139fc6118c4（247992bytes/47文件）已装。未提交/未发布（下次 0.2.32）。
+
+## 2026-11-22 选中主题蓝 + 标签/快捷键顺序跟随
+
+选中色改 DSH 主题蓝；标签输入框与快捷键字段顺序随 switchOrder 交换（左侧字段=左侧显示模式，前缀仍左侧/右侧，绑定语义不变）；presentation 97；shortcut-capture 顺序断言；全部门禁/构建 39 产物；候选 3d667ee31821（247855bytes/47文件）已装。未提交/未发布（下次 0.2.32）。
+
+## 2026-11-22 顺序图标旋转 90° + 选中改色 + 悬停提示
+
+图标旋转 90°；选中态仅改颜色无背景；Tooltip「反转按钮位置」；presentation 97 项；全部门禁/构建 39 产物；候选 56f7e3419036（247768bytes/47文件）已装。未提交/未发布（下次 0.2.32）。
+
+## 2026-11-22 顺序图标移到标题后 + 错误提示间距
+
+图标移到「切换按钮」标题文字后；Chat 设置错误提示去掉上边框/大间距，与分割线间距统一；presentation 95 项；全部门禁/构建 39 产物；候选 ed757b8408fc（247651bytes/47文件）已装。未提交/未发布（下次 0.2.32）。
+
+## 2026-11-22 切换按钮左右顺序互换
+
+「切换按钮」行加 DSH 图标开关（IconChevronsUpDownOutlineRegular）：默认 CHAT 左/HARNESS 右，选中互换并持久化 switchOrder（chat-first/harness-first）；模式按钮用 CSS order 交换；快捷键语义不变。presentation 94 项；全部门禁/构建 39 产物；候选 0c2ab534770e（247620bytes/47文件）已装。未提交/未发布（下次 0.2.32）。
+
+## 2026-11-22 发布 npm 0.2.32
+
+发布 0.2.32（切换按钮左右顺序互换 + 快捷键位置语义）：图标旋转 90°、选中主题蓝、Tooltip「反转按钮位置」、偏好 switchOrder；标签输入框顺序随按钮互换；快捷键设置固定左/右、左侧键切左侧模式（shortcutTarget）；错误提示间距统一。网页登录+2FA；公开 tarball 与正式包逐字节一致（247992bytes/47文件，SHA256 e8f2fa8b35e52e78a03ed5844293cb4e0e68134c841a04fbf31890c825258b7f），latest/dist-tags=0.2.32；临时凭据 logout、目录清理、PTY 关闭。本机装内容等同候选 6139fc6118c4（0.2.31 版本号）。Git 未提交/未推送。
+
 ## 2026-11-16 发布 npm 0.2.31
 
 按顺序发布 0.2.31（快捷键保存校验修复 + 快捷键字段 DSH 风格：矩形框/点击后框内操作/编辑态隐藏前缀/提示在录制按钮内）：网页登录+2FA，registry 异步生效（公开 tarball 首次 404，等待 CDN 传播后校验）；公开 tarball 与正式包逐字节一致（247232bytes/47文件，SHA256 4f78f8e6c2306bbaedff5841ef7243d3cb8bb7946f84891fd5b95113c15de48d），latest/dist-tags=0.2.31；临时凭据 logout、目录清理、PTY 关闭。Git 未提交/未推送。

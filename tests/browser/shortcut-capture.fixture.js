@@ -17,7 +17,7 @@ window.fixtureDone = (async () => {
     language: 'zh-CN', sidebarAdapted: true, switchPreferencesStatus: 'ready', switchPreferencesPending: false,
     switchPreferencesError: null,
     switchPreferences: {
-      switchStyle: 'text', chatLabel: 'CHAT', harnessLabel: 'HARNESS',
+      switchStyle: 'text', switchOrder: 'chat-first', chatLabel: 'CHAT', harnessLabel: 'HARNESS',
       websiteLifetime: 'retain', websiteReleaseDelay: 60,
       shortcutEnabled: true, shortcutChat: 'Tab', shortcutHarness: 'Tab',
     },
@@ -148,6 +148,14 @@ window.fixtureDone = (async () => {
     writes.some(entry => entry.field === 'shortcutChat' && entry.value === 'Ctrl+Shift+X')
     && writes.some(entry => entry.field === 'shortcutHarness' && entry.value === 'Ctrl+X'))
 
+  const fieldOrder = () => [...section().querySelectorAll('.dsh-chat-shortcut-field')].map(field => field.querySelector('button')?.getAttribute('aria-label') ?? '')
+  check('the shortcut fields stay CHAT-left and HARNESS-right', fieldOrder()[0].includes('CHAT') && fieldOrder()[1].includes('HARNESS'))
+  update({ switchPreferences: { ...state.switchPreferences, switchOrder: 'harness-first' } })
+  await frame()
+  check('reversing the mode buttons keeps the shortcut settings fixed', fieldOrder()[0].includes('CHAT') && fieldOrder()[1].includes('HARNESS'))
+  check('the left field label still says left and the right says right', [...section().querySelectorAll('.dsh-chat-shortcut-prefix')].map(node => node.textContent).join('|') === '左侧|右侧')
+  update({ switchPreferences: { ...state.switchPreferences, switchOrder: 'chat-first' } })
+  await frame()
   flushSync(() => switchControl().click()); await frame(); await frame()
   check('turning the feature off hides the editing block', !chatField() && !harnessField() && !save())
   check('the switch persists immediately without the save button', writes.some(entry => entry.field === 'shortcutEnabled' && entry.value === false))

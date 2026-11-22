@@ -1,6 +1,7 @@
 import type { Context } from '@deepseek-ai/cordis';
 export declare const Config: import("@deepseek-ai/schemastery").default<Schemastery.ObjectS<NoInfer<{
     switchStyle: import("@deepseek-ai/schemastery").default<"text" | "icon", "text" | "icon", "volatile-defined">;
+    switchOrder: import("@deepseek-ai/schemastery").default<"chat-first" | "harness-first", "chat-first" | "harness-first", "volatile-defined">;
     chatLabel: import("@deepseek-ai/schemastery").default<string, string, "volatile-defined">;
     harnessLabel: import("@deepseek-ai/schemastery").default<string, string, "volatile-defined">;
     websiteLifetime: import("@deepseek-ai/schemastery").default<"retain" | "immediate" | "delayed", "retain" | "immediate" | "delayed", "volatile-defined">;
@@ -10,6 +11,7 @@ export declare const Config: import("@deepseek-ai/schemastery").default<Schemast
     shortcutHarness: import("@deepseek-ai/schemastery").default<string, string, "volatile-defined">;
 }>>, Schemastery.ObjectT<NoInfer<{
     switchStyle: import("@deepseek-ai/schemastery").default<"text" | "icon", "text" | "icon", "volatile-defined">;
+    switchOrder: import("@deepseek-ai/schemastery").default<"chat-first" | "harness-first", "chat-first" | "harness-first", "volatile-defined">;
     chatLabel: import("@deepseek-ai/schemastery").default<string, string, "volatile-defined">;
     harnessLabel: import("@deepseek-ai/schemastery").default<string, string, "volatile-defined">;
     websiteLifetime: import("@deepseek-ai/schemastery").default<"retain" | "immediate" | "delayed", "retain" | "immediate" | "delayed", "volatile-defined">;

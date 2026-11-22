@@ -6,6 +6,7 @@ export const WEBSITE_RELEASE_DELAY_MAX = 3600
 export const DEFAULT_WEBSITE_RELEASE_DELAY = 60
 export interface SwitchPreferences {
   readonly switchStyle: 'text' | 'icon'
+  readonly switchOrder: 'chat-first' | 'harness-first'
   readonly chatLabel: string
   readonly harnessLabel: string
   readonly websiteLifetime: WebsiteLifetime
@@ -14,13 +15,14 @@ export interface SwitchPreferences {
   readonly shortcutChat: string
   readonly shortcutHarness: string
 }
-export const DEFAULT_SWITCH_PREFERENCES: SwitchPreferences = Object.freeze({switchStyle:'text',chatLabel:'CHAT',harnessLabel:'HARNESS',websiteLifetime:'retain',websiteReleaseDelay:DEFAULT_WEBSITE_RELEASE_DELAY,shortcutEnabled:true,shortcutChat:DEFAULT_SHORTCUT,shortcutHarness:DEFAULT_SHORTCUT})
+export const DEFAULT_SWITCH_PREFERENCES: SwitchPreferences = Object.freeze({switchStyle:'text',switchOrder:'chat-first',chatLabel:'CHAT',harnessLabel:'HARNESS',websiteLifetime:'retain',websiteReleaseDelay:DEFAULT_WEBSITE_RELEASE_DELAY,shortcutEnabled:true,shortcutChat:DEFAULT_SHORTCUT,shortcutHarness:DEFAULT_SHORTCUT})
 /** One write to the switch preferences: labels keep their width limit, while
  * shortcut fields must be keyboard bindings (modifiers + one key), never label
  * text — their stored form is longer than a switch label by design. */
 export function validSwitchPreference(field: keyof SwitchPreferences, value: unknown): boolean {
   switch (field) {
     case 'switchStyle': return value === 'text' || value === 'icon'
+    case 'switchOrder': return value === 'chat-first' || value === 'harness-first'
     case 'websiteLifetime': return value === 'retain' || value === 'immediate' || value === 'delayed'
     case 'websiteReleaseDelay': return typeof value === 'number' && Number.isInteger(value)
       && value >= WEBSITE_RELEASE_DELAY_MIN && value <= WEBSITE_RELEASE_DELAY_MAX
@@ -48,6 +50,7 @@ export function parseSwitchPreferences(value: unknown): SwitchPreferences {
   const v = value && typeof value === 'object' ? value as Partial<SwitchPreferences> : {}
   return {
     switchStyle: v.switchStyle === 'icon' ? 'icon' : 'text',
+    switchOrder: v.switchOrder === 'harness-first' ? 'harness-first' : 'chat-first',
     chatLabel: validSwitchLabel(v.chatLabel) ? v.chatLabel : DEFAULT_SWITCH_PREFERENCES.chatLabel,
     harnessLabel: validSwitchLabel(v.harnessLabel) ? v.harnessLabel : DEFAULT_SWITCH_PREFERENCES.harnessLabel,
     websiteLifetime: v.websiteLifetime === 'immediate' || v.websiteLifetime === 'delayed' ? v.websiteLifetime : 'retain',

@@ -1,7 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {captureShortcut, displayShortcut, matchesShortcut, normalizeShortcut, parseShortcut,
-  reservedShortcut, shortcutAction, shortcutPlatform, shouldHandleShortcut, validShortcut} from '../src/shortcuts.js'
+  reservedShortcut, shortcutAction, shortcutTarget, shortcutPlatform, shouldHandleShortcut, validShortcut} from '../src/shortcuts.js'
 import {validSwitchPreference} from '../src/preferences.js'
 
 const key = (value:string, mods:Partial<{ctrl:boolean;alt:boolean;shift:boolean;meta:boolean}>={}) =>
@@ -112,4 +112,16 @@ test('preference writes validate shortcuts as bindings, not switch labels',()=>{
   assert.equal(validSwitchPreference('websiteReleaseDelay',60.5),false)
   assert.equal(validSwitchPreference('shortcutEnabled',true),true)
   assert.equal(validSwitchPreference('shortcutEnabled','true'),false)
+})
+
+
+test('shortcut bindings follow the visual column, not the mode name',()=>{
+  // The CHAT field is the left column and the HARNESS field the right column.
+  assert.equal(shortcutTarget('chat','chat-first'),'chat')
+  assert.equal(shortcutTarget('harness','chat-first'),'harness')
+  // After a swap the left binding still selects whatever shows on the left.
+  assert.equal(shortcutTarget('chat','harness-first'),'harness')
+  assert.equal(shortcutTarget('harness','harness-first'),'chat')
+  assert.equal(shortcutTarget('toggle','chat-first'),'toggle')
+  assert.equal(shortcutTarget('toggle','harness-first'),'toggle')
 })

@@ -68,4 +68,7 @@ export declare function shouldHandleShortcut(context: ShortcutContext): boolean;
 export type ShortcutAction = 'chat' | 'harness' | 'toggle';
 /** Same binding for both directions is a deliberate toggle, not a conflict. */
 export declare function shortcutAction(event: ShortcutEventLike, chat: string, harness: string): ShortcutAction | null;
+/** A key binding maps to a column, not a mode: when the buttons swap sides the
+ * left binding still targets whatever mode is shown on the left. */
+export declare function shortcutTarget(action: ShortcutAction, switchOrder?: 'chat-first' | 'harness-first'): ShortcutAction;
 export declare function shortcutActionLabel(action: ShortcutAction): 'chat' | 'harness' | 'toggle';

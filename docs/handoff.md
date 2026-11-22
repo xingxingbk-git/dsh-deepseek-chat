@@ -28,6 +28,34 @@ DSH 更新到 0.2.2-rc.3 后出现兼容提示（侧栏结构变化，CHAT 顶�
 - 首次候选（d7a5c7f49cba）仍失效：官方 slots 契约要求 HOC 注册必须带 `id`（required），插件漏传导致该 layer 未生效、按钮仍走 DSH 原生；已补 `id: 'dsh-deepseek-chat.new-session-action'`。同时把 DOM adapter 的 rc.3 分支改为**接管 newSessionRow 内的按钮**（点击拦截到 CHAT 新会话、复用禁用/标记逻辑），作为 HOC 的兜底——HOC 未生效时按钮也不会再建 HARNESS 会话。
 - 回归：sidebar-022 70 项（rc.3 shell 识别/品牌标记/按钮由 DOM 兜底重定向/HARNESS 恢复/清理 + 源码断言）；sidebar-rows 53 项（HOC 在 CHAT 拦截、HARNESS 透传）。全部门禁/构建 40 产物通过。候选 `artifacts/dsh-deepseek-chat-0.2.27-02dd23a0d4ea.tgz`（247529 bytes/48文件）已装 desktop（DSH 0.2.2-rc.3）。未提交/未推送（等用户验收）。
 
+## 2026-11-22 未发布改动：快捷键改为位置语义（设置固定，动作随按钮位置）
+
+按用户澄清修正快捷键语义：① 快捷键设置区**不随反转变化**——左列固定为「左侧快捷键」（shortcutChat 字段/键位设置保持用户原值）、右列固定为「右侧快捷键」（shortcutHarness），上一轮的字段顺序交换已撤销；② 动作按**位置**解释：左侧快捷键始终切换到「左侧按钮现在显示的模式」，右侧快捷键切到右侧模式——未反转时左键→CHAT、右键→HARNESS（与旧行为一致）；反转后左键→HARNESS、右键→CHAT。实现：新增纯函数 `shortcutTarget(action, switchOrder)`（shortcuts.ts），client 全局快捷键分发先 `shortcutAction` 再按 `switchOrder` 映射目标模式；单测覆盖 4 种映射与 toggle；shortcut-capture 断言反转前后字段顺序固定。全部门禁/构建 39 产物通过。候选 `artifacts/dsh-deepseek-chat-0.2.31-6139fc6118c4.tgz`（247992 bytes/47 文件，0.2.32 版本号）已装 desktop。未提交/未发布（下次发布 0.2.32）。
+
+## 2026-11-22 未发布改动：选中改主题蓝 + 标签/快捷键输入顺序跟随
+
+按截图反馈：① 顺序开关选中色改用 DSH 主题蓝 `--dsw-alias-state-business-primary`（不再用白色 label-primary，两个状态更易区分）；② 「切换按钮」下方的文字标签输入框（CHAT/HARNESS 文案）顺序随 `switchOrder` 交换（harness-first 时 HARNESS 输入框在左）；③ 快捷键两个字段也随顺序交换位置：**左侧字段对应左侧显示的模式**（harness-first 时左列=切换到 HARNESS 的快捷键），前缀仍固定「左侧/右侧」；快捷键绑定语义仍按字段（shortcutChat→CHAT、shortcutHarness→HARNESS），保存逻辑不变。回归：presentation 97 项（标签输入顺序跟随/恢复）、shortcut-capture（左列字段归属随后顺序 + 前缀固定 + 快捷键绑定不变）；全部门禁/构建 39 产物通过。候选 `artifacts/dsh-deepseek-chat-0.2.31-3d667ee31821.tgz`（247855 bytes/47 文件，0.2.32 版本号）已装 desktop。未提交/未发布（下次发布 0.2.32）。
+
+## 2026-11-22 未发布改动：顺序开关图标旋转 90°、选中仅改色、悬停提示
+
+按用户要求：① 顺序互换图标（`IconChevronsUpDownOutlineRegular`）旋转 90° 作为左右互换语义；② 选中态**只改图标颜色**（`aria-pressed=true` 时 `background:transparent` + label-primary），不再显示背景色块；③ 用官方 `Tooltip`（500ms）在悬停/聚焦时显示「反转按钮位置」（中英文案同步）。回归：presentation 增至 97 项（新增"图标旋转 90°""选中态无填充背景"断言）；全部门禁/构建 39 产物通过。候选 `artifacts/dsh-deepseek-chat-0.2.31-56f7e3419036.tgz`（247768 bytes/47 文件，0.2.32 版本号）已装 desktop。未提交/未发布（下次发布 0.2.32）。
+
+## 2026-11-22 未发布改动：顺序开关图标移到标题后 + 错误提示间距统一
+
+按截图反馈修正：① 顺序互换小图标从「切换按钮」行右侧移到**标题文字后面**（`dsh-chat-switch-title` 内联 h3 + 图标，gap 8px）；② Chat 设置错误提示（如「CHAT 设置保存失败，请重试。」）去掉异常的上边框/大内边距（`.dsh-chat-presentation-settings .dsh-chat-settings-error` 覆盖为 12px 小字、无上边框），使其与下方分割线的间距同其他区块一致（分割线 margin 16px）；③ 图标仍为 `IconChevronsUpDownOutlineRegular`，待用户确认是否换图标或旋转 90° 作为左右互换语义。回归：presentation 95 项（新增"图标紧跟标题文字"位置断言）；全部门禁/构建 39 产物通过。候选 `artifacts/dsh-deepseek-chat-0.2.31-ed757b8408fc.tgz`（247651 bytes/47 文件，0.2.32 版本号）已装 desktop。未提交/未发布（下次发布 0.2.32）。
+
+## 2026-11-22 未发布改动：切换按钮左右顺序互换（DSH 图标开关）
+
+在 Chat 设置页「切换按钮」行新增一个小图标开关（位于样式下拉左侧，使用 DSH 自带 `IconChevronsUpDownOutlineRegular`——图标库无左右交换图标，取最接近的「交换/调换」语义）：
+- 默认不选中：CHAT 在左、HARNESS 在右（现状）；
+- 选中后：两个切换按钮视觉顺序互换（HARNESS 左、CHAT 右），并立即通过 `setSwitchPreference('switchOrder', …)` 持久化；取消选中恢复；
+- 新偏好 `switchOrder: 'chat-first' | 'harness-first'`（默认 `chat-first`）：preferences/schema/client 白名单/`validSwitchPreference` 同步；模式按钮用 CSS `order` 交换视觉位置，测量/宽度分配逻辑不变；快捷键语义（CHAT/HARNESS 各自动作）不受顺序影响。
+- 回归：presentation fixture 增至 94 项（默认 CHAT 在左、图标 aria-pressed 状态、点击后持久化 harness-first、按钮视觉互换、再点恢复）；fixture 的持久化模拟改用生产 `validSwitchPreference`。全部门禁/构建 39 产物通过。候选 `artifacts/dsh-deepseek-chat-0.2.31-0c2ab534770e.tgz`（247620 bytes/47 文件，0.2.32 版本号）已装 desktop。未提交/未发布（下次发布 0.2.32）。
+
+## 2026-11-22 0.2.32 已发布 npm
+
+发布 0.2.32（切换按钮左右顺序互换 + 快捷键位置语义）：① 「切换按钮」标题后新增顺序互换图标（`IconChevronsUpDownOutlineRegular` 旋转 90°、选中主题蓝、Tooltip「反转按钮位置」），点击互换 CHAT/HARNESS 按钮左右位置并即时持久化（`switchOrder`，默认 `chat-first`，取消恢复）；② 文字标签输入框顺序随按钮互换；③ 快捷键设置区固定左/右，快捷键改为位置语义——左侧快捷键切左侧显示模式、右侧切右侧模式（未反转左→CHAT/右→HARNESS，反转后左→HARNESS/右→CHAT；`shortcutTarget` 纯函数 + 单测）；④ Chat 设置错误提示与分割线间距统一。流程：临时 npm 配置网页登录 → 2FA → publish → 校验公开 tarball 与正式包**逐字节一致**（247992 bytes / 47 文件，SHA256 `e8f2fa8b35e52e78a03ed5844293cb4e0e68134c841a04fbf31890c825258b7f`）；latest/dist-tags=0.2.32；临时凭据 logout、目录删除、PTY 关闭。本机 desktop 装同内容候选 `6139fc6118c4`（0.2.31 版本号）。Git 改动未提交/未推送（等用户指令）。
+
 ## 2026-11-16 0.2.31 已发布 npm
 
 发布 0.2.31：① 修复含修饰键的快捷键保存失败——`setSwitchPreference` 改为按字段分流校验（`validSwitchPreference`：快捷键走 `validShortcut` 绑定解析，不再被切换按钮文字标签 10 字符宽度限制误伤）；② 快捷键输入字段对齐 DSH：矩形框（34px/12px 圆角/边框/左侧前缀+分割线）、官方 `ShortcutKeys` 键帽显示、点击后框内展开「恢复默认/移除」+ DSH 风格录制按钮，编辑时隐藏前缀/分割线避免撑宽，失焦/完成/Esc 后恢复，提示只在录制按钮内。流程：临时 npm 配置网页登录 → 2FA → publish → 校验公开 tarball 与正式包**逐字节一致**（247232 bytes / 47 文件，SHA256 `4f78f8e6c2306bbaedff5841ef7243d3cb8bb7946f84891fd5b95113c15de48d`；tarball 首次 404，等待 CDN 传播后一致）；latest/dist-tags=0.2.31；临时凭据 logout、目录删除、PTY 关闭。本机 desktop 装同内容候选 `929df9534e40`（0.2.30 版本号）。Git 改动未提交/未推送（等用户指令）。
