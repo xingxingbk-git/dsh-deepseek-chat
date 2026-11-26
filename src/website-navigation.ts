@@ -191,7 +191,7 @@ export function adaptWebsiteNavigation(doc: Document, page: Pick<Location, 'orig
   const isNavigationColumn = (candidate: HTMLElement) => {
     const rect = candidate.getBoundingClientRect()
     const viewportHeight = doc.defaultView?.innerHeight ?? 600
-    return rect.left >= -1 && rect.left <= 16 && rect.top >= -1 && rect.top <= 32
+    return rect.left >= -1 && rect.left <= 16 && rect.top >= -1 && rect.top <= 48
       && rect.width >= 160 && rect.width <= 480 && rect.height >= Math.max(200, viewportHeight * .75)
       && !candidate.querySelector('textarea,[contenteditable="true"]')
   }
@@ -246,7 +246,7 @@ export function adaptWebsiteNavigation(doc: Document, page: Pick<Location, 'orig
       if (rowButtons.length !== 3) continue
       const buttons = rowButtons.filter(button => {
         const rect = button.getBoundingClientRect()
-        return rect.width >= 20 && rect.width <= 64 && rect.height >= 20 && rect.height <= 64
+        return rect.width >= 14 && rect.width <= 64 && rect.height >= 14 && rect.height <= 64
           && rect.left >= bounds.left - 1 && rect.right <= bounds.right + 1
           && rect.top >= bounds.top - 1 && rect.bottom <= bounds.bottom + 1
           && !button.textContent?.trim() && !!button.querySelector('svg')

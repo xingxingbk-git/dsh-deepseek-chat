@@ -1,13 +1,13 @@
 {
   "format": 1,
   "name": "dsh-deepseek-chat",
-  "version": "0.2.32",
+  "version": "0.2.33",
   "inputs": {
     "assets/icon.svg": "8ea4f1d75f655c24e7f42fd5ed76763872d2c2c9d0661e14d64bcbc4dc5f84c8",
     "cordis.patch.yml": "d68da47a95a1800cbc29de786bf910d7327564715c13935760e485ee7408bb51",
     "locale/en.json": "6d19d51c165989b137cc022b6ae769c1a2f073fc7376d8c99f10c39e8b8fa2da",
     "locale/zh-CN.json": "c35029bd9b9eff7e6c2662daa8a28c3ab819af81376644fd535bb57624186e76",
-    "package.json": "badafa1bca8c98f5794057f5b16e5e6777d2f16d8e40359c8ac7265e6d7b1529",
+    "package.json": "f8edfd5a1d778af51e04762886b58bbdd7ae0eab463a0bdefc307deeb81df511",
     "pnpm-lock.yaml": "b47388509b9a3dde4e96b0b08dca43973024282e1fae4340ff7728cab002a410",
     "scripts/build.mjs": "a3fcbb7d8dad12706be8e8eb0bd2ce15023d3e087aab3d775bf90fc85e163f74",
     "scripts/check-artifact.mjs": "6fec38fb74e41dfeacef7147280c69854087d0665747d7d65137cc98f9dc673b",
@@ -41,7 +41,7 @@
     "src/website-guest.ts": "57076f39b3b4f60043c3115e75af9e5464c6ea87e275095e4e4107f9bb80d173",
     "src/website-header.ts": "352705ff84d0b4d76f9d8554265b018b087f090162f68f7cd8973f9f8eb24c6f",
     "src/website-links.ts": "415286f626a25d70e82a7634714263aaab53e84a455ccea20ba0f283d713827c",
-    "src/website-navigation.ts": "d2f2844fe7fec8ef8972109f436aaffe915aeeb2f89a313235966e7ef86f5780",
+    "src/website-navigation.ts": "c7c63a912591234a2bd630480a41db81d17a4f0940ffe248b64ae49c7642470c",
     "src/website-notice.ts": "65c781bec41e6c2e541d9512cc0051864d64fc3204b3ba5f2e005bdc955f39c9",
     "src/website-session-store.ts": "8ef6d49465e0034f12b763a666b4a90c8c9819fb8baea06dcaba340fd97d72f1",
     "src/website-session.ts": "f2434fafc40adb15b5f16fc8b6152bd8df7e85f5210330a1337502c9a08136d8",
@@ -55,7 +55,7 @@
     "tsconfig.json": "1ad0b3b39537564a180dc7f4084ceb3098b567f509320c77d71bc37aaf4f1879"
   },
   "artifacts": {
-    "lib/client.js": "4c0f8e0055c13ffe6482d5038697897f0a72be8f7555c7048f6fc06f00edd68c",
+    "lib/client.js": "e27e6354439fc0a97f5f154afdc9291dc7866ae0c81b989ad808c179cc716f17",
     "lib/index.js": "0644e55eae8513ffa9410fc9c62d6441eaae828a79b812e498b38428c6975b7a",
     "lib/types/authorization.d.ts": "130649eed3635e75c3f50c13de93c52440a27f1b88136ab2297552570c013d49",
     "lib/types/client.d.ts": "a79702d5d86c75e81f1e954b3e9f4a562a6b3082d68d798d6a1b37bd41b908a7",

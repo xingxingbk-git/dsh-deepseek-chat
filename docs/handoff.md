@@ -52,6 +52,18 @@ DSH 更新到 0.2.2-rc.3 后出现兼容提示（侧栏结构变化，CHAT 顶�
 - 新偏好 `switchOrder: 'chat-first' | 'harness-first'`（默认 `chat-first`）：preferences/schema/client 白名单/`validSwitchPreference` 同步；模式按钮用 CSS `order` 交换视觉位置，测量/宽度分配逻辑不变；快捷键语义（CHAT/HARNESS 各自动作）不受顺序影响。
 - 回归：presentation fixture 增至 94 项（默认 CHAT 在左、图标 aria-pressed 状态、点击后持久化 harness-first、按钮视觉互换、再点恢复）；fixture 的持久化模拟改用生产 `validSwitchPreference`。全部门禁/构建 39 产物通过。候选 `artifacts/dsh-deepseek-chat-0.2.31-0c2ab534770e.tgz`（247620 bytes/47 文件，0.2.32 版本号）已装 desktop。未提交/未发布（下次发布 0.2.32）。
 
+## 2026-11-26 未发布改动：兼容 DeepSeek 新版页面结构（issue #29）
+
+按 issue #29 反馈的 redacted DOM 修复新版站点识别失败（用户 DSH 0.2.2-rc.5 + 新版网页：侧边栏根 top=41、三个匿名 16×16 图标按钮、账号行为 div[tabindex=0]）：
+- 侧边栏根识别 `isNavigationColumn`：top 容差 32 → 48（覆盖宿主 41px 标题栏/新版页面顶部栏），其余条件（left/宽度/高度/无编辑区）不变；
+- 紧凑导航匿名按钮尺寸下限 20 → 14（覆盖 16×16 的新版图标按钮），仍要求同一行 3 个、无文本、SVG、左右顺序的完整结构证明；
+- 账号行：现有「文本头像」分支（`div[tabindex=0]` + 首子元素头像 + 昵称叶子 + 尾部 16px svg）在新版结构 fixture 下可识别（头像为无子元素 div、昵称 div、尾部 ds-icon svg），返回 nickname 与 authenticated；不新增猜测性分支；
+- 回归：新增 `tests/browser/website-new-layout.fixture.js` + `scripts/check-website-new-layout.mjs`（10 项：新版布局识别/账号昵称/不 fallback/侧边栏接管/匿名按钮行/两按钮仍识别/缺 New Chat 拒绝/缺账号行不冒认身份/紧凑 16px 按钮只点一次/重复探测不重复点击），并加 `--negative-control`（内存恢复 top<=32、按钮>=20 时 fixture 失败）；旧版 `check-website-text-avatar` 40 项、bootstrap/header/guest/links/sidebar-* 全部门禁继续通过。候选 `artifacts/dsh-deepseek-chat-0.2.32-dd7e840eb566.tgz`（247989 bytes/47 文件，0.2.32 版本号）已装 desktop。未提交/未发布（下次发布 0.2.33）；实测确认需等新版网页用户验证，不能写成实机验收。
+
+## 2026-11-26 0.2.33 已发布 npm
+
+发布 0.2.33（兼容 DeepSeek 新版页面结构，issue #29）：① 侧边栏根识别 `isNavigationColumn` top 容差 32→48，覆盖新版页面侧边栏根 top=41（宿主 41px 标题栏/顶部栏）；② 紧凑导航匿名图标按钮尺寸下限 20→14，覆盖新版 16×16 匿名 div 按钮，仍要求同一行 3 个、无文本、SVG、左右顺序的完整结构证明；③ 新版账号行（`div[tabindex=0]` + 头像 div + 昵称 div + 尾部 16px svg）经合成 fixture 验证可识别（昵称、authenticated），未新增猜测性分支；④ 新增 `tests/browser/website-new-layout.fixture.js` + `scripts/check-website-new-layout.mjs`（10 项：布局识别/账号昵称/不 fallback/侧边栏接管/匿名按钮行/两按钮仍识别/缺 New Chat 拒绝/缺账号行不冒认身份/紧凑 16px 只点一次/重复探测不重复点击），`--negative-control` 通过；旧版 text-avatar 40 项、bootstrap/header/guest/links/sidebar-* 等全部门禁通过。流程：临时 npm 配置网页登录 → 2FA（前两次 404/403，重新生成链接后成功）→ publish → 校验公开 tarball 与正式包**逐字节一致**（247987 bytes / 47 文件，SHA256 `44bd9e8a013a552c5a2178ad09351ff92107bf62058f9200c790c7ebeeef4065`）；latest/dist-tags=0.2.33；临时凭据 logout、目录删除、PTY 关闭。本机 desktop 装同内容候选 `dd7e840eb566`（0.2.32 版本号）。新版页面最终实测需等 #29 作者/新版用户验证，不能写成实机验收。Git 改动未提交/未推送（等用户指令）。
+
 ## 2026-11-22 0.2.32 已发布 npm
 
 发布 0.2.32（切换按钮左右顺序互换 + 快捷键位置语义）：① 「切换按钮」标题后新增顺序互换图标（`IconChevronsUpDownOutlineRegular` 旋转 90°、选中主题蓝、Tooltip「反转按钮位置」），点击互换 CHAT/HARNESS 按钮左右位置并即时持久化（`switchOrder`，默认 `chat-first`，取消恢复）；② 文字标签输入框顺序随按钮互换；③ 快捷键设置区固定左/右，快捷键改为位置语义——左侧快捷键切左侧显示模式、右侧切右侧模式（未反转左→CHAT/右→HARNESS，反转后左→HARNESS/右→CHAT；`shortcutTarget` 纯函数 + 单测）；④ Chat 设置错误提示与分割线间距统一。流程：临时 npm 配置网页登录 → 2FA → publish → 校验公开 tarball 与正式包**逐字节一致**（247992 bytes / 47 文件，SHA256 `e8f2fa8b35e52e78a03ed5844293cb4e0e68134c841a04fbf31890c825258b7f`）；latest/dist-tags=0.2.32；临时凭据 logout、目录删除、PTY 关闭。本机 desktop 装同内容候选 `6139fc6118c4`（0.2.31 版本号）。Git 改动未提交/未推送（等用户指令）。

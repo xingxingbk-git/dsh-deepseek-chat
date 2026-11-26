@@ -8,10 +8,11 @@
 
 - 入口：`src/index.ts`（Host，Cordis 插件）、`src/client.ts`（Web Client）；`package.json` 的 `dsh.bundle.patch` / `dsh.client` 声明扩展点，`cordis.patch.yml` 是 Cordis layer。
 - 产物：`lib/` 为**预编译分发**（含 `lib/types/`、`lib/build-manifest.json`），与源码一起提交。
-- npm 公开版 **0.2.32**（latest/dist-tags=0.2.32；正式包 247992bytes/47文件，SHA256 `e8f2fa8b35e52e78a03ed5844293cb4e0e68134c841a04fbf31890c825258b7f`，公开 tarball 逐字节一致）；本机 desktop 装同内容 0.2.31 本地候选 `6139fc6118c4`（247992bytes/47文件）；本机桌面版为 DSH **0.2.2-rc.3**。
+- npm 公开版 **0.2.33**（latest/dist-tags=0.2.33；正式包 247987bytes/47文件，SHA256 `44bd9e8a013a552c5a2178ad09351ff92107bf62058f9200c790c7ebeeef4065`，公开 tarball 逐字节一致）；本机 desktop 装同内容 0.2.32 本地候选 `dd7e840eb566`（247989bytes/47文件）；本机桌面版为 DSH **0.2.2-rc.5**。
 
 ## 当前状态（2026-11-09）
 - 0.2.24 已发布 npm（2026-11-11）：A) DSH 0.2 全线兼容（engine/peers 从 0.2.0-rc.1 起覆盖 0.2.0/0.2.1/0.2.2 线；旧壳 settings.section.icon 走 DOM fallback + inject try/catch，Menu minWidthFromAnchor 兼容 spread；0.2.0/0.2.1 无 file-actions → 附件保存不可用）；B) Chat 设置控件对齐 DSH 原生样式（34px 高、12px 圆角、快捷键字段原生输入框表面、清除按钮 8px、浮层 12px）；C) 设置页新文案（快捷键 / 缓存策略 / 保持缓存等）、延迟释放秒数输入框统一、英文翻译补齐、README 同步；D) README 兼容范围只提最新 0.2.2 线；E) CHAT 自动聚焦输入框（进入 CHAT/打开会话/新建会话；webview 先获键盘焦点；页面呈现后重聚焦、成功后 900ms 再确认；最多等 30 秒）；F) 文字头像账号识别（外部贡献合并）并补两处 proof 兼容（会话操作/侧栏折叠接受 footer-v1 与 footer-text-v1）；G) 切换快捷键全局优先（输入框/网页内生效；网页内注入 capture keydown 拦截并经 console-message 通知；设置页录制框、IME、长按例外）。验证：compat29×4、tsc、sdk、text-avatar 31+负对照、composer 5+fixture 5、shortcuts/捕获32、presentation 87、全部门禁/负对照/5组×119、构建38产物/4模块通过。公开包 245227bytes/46文件，SHA256 `2161c43f2c4b6bc2e0ee73e395acc9e1c44d1624f35c95e8bd11d6ee14976611`，latest=0.2.24。本机 desktop 装同内容 0.2.23 候选 `a10acda7d424`。main 已提交推送。
+- 0.2.33 已发布 npm（2026-11-26）：兼容 DeepSeek 新版页面结构（issue #29）——① 侧边栏根识别 top 容差 32→48（覆盖宿主 41px 标题栏/新版页面顶部栏）；② 紧凑导航匿名图标按钮尺寸下限 20→14（覆盖新版 16×16 按钮，保留同行 3 个/无文本/SVG/顺序的结构证明）；③ 新版账号行（div[tabindex=0]+头像 div+昵称 div+尾部 16px svg）经合成 fixture 验证可识别，未新增猜测性分支；④ 新增 website-new-layout fixture/check（10 项 + 负对照），旧版 text-avatar 40 项等全部门禁继续通过。公开包 247987bytes/47文件，SHA256 `44bd9e8a013a552c5a2178ad09351ff92107bf62058f9200c790c7ebeeef4065`，latest=0.2.33。本机 desktop 装同内容 0.2.32 候选 `dd7e840eb566`。Git 改动未提交/未推送（等用户指令）。
 - 0.2.32 已发布 npm（2026-11-22）：① 「切换按钮」左右顺序互换开关——DSH 图标 `IconChevronsUpDownOutlineRegular` 旋转 90°、选中主题蓝、Tooltip「反转按钮位置」、偏好 `switchOrder`（默认 CHAT 左/HARNESS 右，点选即时持久化、取消恢复）；② 标签输入框顺序随按钮互换，快捷键改为位置语义——设置区固定左/右，左侧快捷键切左侧显示模式、右侧切右侧模式（未反转左→CHAT/右→HARNESS，反转后左→HARNESS/右→CHAT，新增 `shortcutTarget`）；③ Chat 设置错误提示与分割线间距统一、顺序图标移到「切换按钮」标题后。含 0.2.31/0.2.30/0.2.29/0.2.28/0.2.27 全部内容。验证：presentation 97、shortcut-capture、shortcuts 单测、全部门禁/构建 39 产物通过；公开包 247992bytes/47文件，SHA256 `e8f2fa8b35e52e78a03ed5844293cb4e0e68134c841a04fbf31890c825258b7f`，latest=0.2.32。本机 desktop 装同内容 0.2.31 候选 `6139fc6118c4`。Git 改动未提交/未推送（等用户指令）。
 - 0.2.31 已发布 npm（2026-11-16）：① 快捷键保存修复——`setSwitchPreference` 按字段分流校验（`validSwitchPreference`：快捷键走 `validShortcut`，不再被文字标签宽度限制误伤）；② 快捷键字段对齐 DSH——矩形框（34px/12px 圆角/左侧前缀+分割线）、官方 `ShortcutKeys` 键帽、点击后框内展开恢复默认/移除/录制、编辑态隐藏前缀/分割线、提示只在录制按钮内。含 0.2.30/0.2.29/0.2.28/0.2.27 全部内容。验证：shortcut-capture 32、presentation 88、sidebar-rows 56、sidebar-022 70、sidebar-scroll 5、website-text-avatar 40+负对照、全部门禁/负对照/构建 39 产物通过；公开包 247232bytes/47文件，SHA256 `4f78f8e6c2306bbaedff5841ef7243d3cb8bb7946f84891fd5b95113c15de48d`，latest=0.2.31。本机 desktop 装同内容 0.2.30 候选 `929df9534e40`。Git 改动未提交/未推送（等用户指令）。
 - 0.2.23 已公开发布 npm：external provider 登录页通用显示——登录进行中且主文档为外部 HTTPS 认证页（非 deepseek.com、默认端口、无凭据）、DOM 就绪时显示原始页并取消适配计时；Google/Apple/微信/Microsoft/企业 SSO 统一适用；外部页不执行 DeepSeek 脚本、不冒充登录，返回 DeepSeek 恢复原流程；合并时解决 lib/script/README 冲突并重新生成 lib。验证：bootstrap68（含多提供方用例）、header50、guest14、窗口契约48、title38、品牌31、侧栏48、设置85、外链36、下载13、sidebar-022、切换器、快捷键11/捕获32、compat、sdk、负对照、5组窗口×119、构建36产物/4模块通过。正式包 5e2cd85cbacf（240761bytes/44文件，公开 tarball 逐字节一致）已装 desktop；已发布 npm、已推送 main。第三方登录与常规功能由用户实测通过。
@@ -121,6 +122,7 @@ node scripts/check-website-header.mjs --negative-control
 node scripts/check-presentation-settings-browser.mjs
 node scripts/check-sidebar-search-guard.mjs
 node scripts/check-title-stability-browser.mjs
+node scripts/check-website-new-layout.mjs
 node scripts/check-window-recognition-headless.mjs   # 5 组窗口/DPI；--quick 单组
 git diff --check
 ```

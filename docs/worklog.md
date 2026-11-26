@@ -26,6 +26,14 @@ rc.3 把新会话按钮包进 newSessionRow 并由 `sidebar.session.action`（ho
 
 「切换按钮」行加 DSH 图标开关（IconChevronsUpDownOutlineRegular）：默认 CHAT 左/HARNESS 右，选中互换并持久化 switchOrder（chat-first/harness-first）；模式按钮用 CSS order 交换；快捷键语义不变。presentation 94 项；全部门禁/构建 39 产物；候选 0c2ab534770e（247620bytes/47文件）已装。未提交/未发布（下次 0.2.32）。
 
+## 2026-11-26 兼容 DeepSeek 新版页面结构（issue #29）
+
+侧边栏根 top 容差 32→48；紧凑匿名图标按钮 20→14；新版账号行（div[tabindex=0]+头像div+昵称div+尾部svg）经合成 fixture 验证可识别；新增 check-website-new-layout（10 项+负对照）；旧版 text-avatar 40 项等回归通过；候选 dd7e840eb566（247989bytes/47文件）已装。未提交/未发布（下次 0.2.33）。
+
+## 2026-11-26 发布 npm 0.2.33
+
+发布 0.2.33（兼容 DeepSeek 新版页面结构 issue #29：侧边栏根 top 容差 32→48、紧凑匿名按钮 20→14、新版账号行合成 fixture 验证、新增 website-new-layout 10 项+负对照）：网页登录+2FA（前两次 404/403 超时失败，重新生成链接后成功）；公开 tarball 与正式包逐字节一致（247987bytes/47文件，SHA256 44bd9e8a013a552c5a2178ad09351ff92107bf62058f9200c790c7ebeeef4065），latest/dist-tags=0.2.33；临时凭据 logout、目录清理、PTY 关闭。本机装内容等同候选 dd7e840eb566（0.2.32 版本号）。新版页面待作者/新版用户实测；Git 未提交/未推送。
+
 ## 2026-11-22 发布 npm 0.2.32
 
 发布 0.2.32（切换按钮左右顺序互换 + 快捷键位置语义）：图标旋转 90°、选中主题蓝、Tooltip「反转按钮位置」、偏好 switchOrder；标签输入框顺序随按钮互换；快捷键设置固定左/右、左侧键切左侧模式（shortcutTarget）；错误提示间距统一。网页登录+2FA；公开 tarball 与正式包逐字节一致（247992bytes/47文件，SHA256 e8f2fa8b35e52e78a03ed5844293cb4e0e68134c841a04fbf31890c825258b7f），latest/dist-tags=0.2.32；临时凭据 logout、目录清理、PTY 关闭。本机装内容等同候选 6139fc6118c4（0.2.31 版本号）。Git 未提交/未推送。
