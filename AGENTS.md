@@ -8,10 +8,11 @@
 
 - 入口：`src/index.ts`（Host，Cordis 插件）、`src/client.ts`（Web Client）；`package.json` 的 `dsh.bundle.patch` / `dsh.client` 声明扩展点，`cordis.patch.yml` 是 Cordis layer。
 - 产物：`lib/` 为**预编译分发**（含 `lib/types/`、`lib/build-manifest.json`），与源码一起提交。
-- npm 公开版 **0.2.33**（latest/dist-tags=0.2.33；正式包 247987bytes/47文件，SHA256 `44bd9e8a013a552c5a2178ad09351ff92107bf62058f9200c790c7ebeeef4065`，公开 tarball 逐字节一致）；本机 desktop 装同内容 0.2.32 本地候选 `dd7e840eb566`（247989bytes/47文件）；本机桌面版为 DSH **0.2.2-rc.5**。
+- npm 公开版 **0.3.0**（latest/dist-tags=0.3.0；正式包 248068bytes/47文件，SHA256 `72973f96f3753bf3197c252f79801da3ceb82488638ef2f6fd8cb80752c3a74e`，公开 tarball 逐字节一致）；本机 desktop 装同内容 0.2.33 本地候选 `85b232fcd98e`（248036bytes/47文件，内容等同 0.3.0）；本机桌面版为 DSH **0.3.0-rc.1**。
 
 ## 当前状态（2026-11-09）
 - 0.2.24 已发布 npm（2026-11-11）：A) DSH 0.2 全线兼容（engine/peers 从 0.2.0-rc.1 起覆盖 0.2.0/0.2.1/0.2.2 线；旧壳 settings.section.icon 走 DOM fallback + inject try/catch，Menu minWidthFromAnchor 兼容 spread；0.2.0/0.2.1 无 file-actions → 附件保存不可用）；B) Chat 设置控件对齐 DSH 原生样式（34px 高、12px 圆角、快捷键字段原生输入框表面、清除按钮 8px、浮层 12px）；C) 设置页新文案（快捷键 / 缓存策略 / 保持缓存等）、延迟释放秒数输入框统一、英文翻译补齐、README 同步；D) README 兼容范围只提最新 0.2.2 线；E) CHAT 自动聚焦输入框（进入 CHAT/打开会话/新建会话；webview 先获键盘焦点；页面呈现后重聚焦、成功后 900ms 再确认；最多等 30 秒）；F) 文字头像账号识别（外部贡献合并）并补两处 proof 兼容（会话操作/侧栏折叠接受 footer-v1 与 footer-text-v1）；G) 切换快捷键全局优先（输入框/网页内生效；网页内注入 capture keydown 拦截并经 console-message 通知；设置页录制框、IME、长按例外）。验证：compat29×4、tsc、sdk、text-avatar 31+负对照、composer 5+fixture 5、shortcuts/捕获32、presentation 87、全部门禁/负对照/5组×119、构建38产物/4模块通过。公开包 245227bytes/46文件，SHA256 `2161c43f2c4b6bc2e0ee73e395acc9e1c44d1624f35c95e8bd11d6ee14976611`，latest=0.2.24。本机 desktop 装同内容 0.2.23 候选 `a10acda7d424`。main 已提交推送。
+- 2026-12-13 适配 DSH 0.3.0-rc.1 并发布 npm 0.3.0：engine/peers 增加 `>=0.3.0-rc.1 <0.3.1-0` 并保留 0.2 线；devDependencies 的 DSH SDK 从 0.2.2-rc.1 升至 0.3.0-rc.1、cordis 4.2.0、schemastery 3.20.0；0.3 的 renderer 改为请求 `@deepseek-ai/dsh-client-ui-slots/client` 浏览器门面，`check-sdk-contracts` 用 VM 加载门面（补 queueMicrotask 沙箱）后 11 项通过；兼容性用例覆盖 0.3.0 线（rc.1 起、排除 0.3.1 预发）。tsc、全部门禁/负对照在 0.3.0-rc.1 下通过；候选 `0b2f15b28c85` 已装 desktop，实机验收待用户重启后确认。已按新规则发布 **0.3.0**（插件主版本跟随 DSH 0.3；公开包 248068bytes/47文件，SHA256 `72973f96f3753bf3197c252f79801da3ceb82488638ef2f6fd8cb80752c3a74e`，latest=0.3.0）。本机 desktop 装同内容 0.2.33 候选 `85b232fcd98e`；实机已在 DSH 0.3.0-rc.1 确认品牌行修复。Git 改动未提交/未推送（等用户指令）。
 - 0.2.33 已发布 npm（2026-11-26）：兼容 DeepSeek 新版页面结构（issue #29）——① 侧边栏根识别 top 容差 32→48（覆盖宿主 41px 标题栏/新版页面顶部栏）；② 紧凑导航匿名图标按钮尺寸下限 20→14（覆盖新版 16×16 按钮，保留同行 3 个/无文本/SVG/顺序的结构证明）；③ 新版账号行（div[tabindex=0]+头像 div+昵称 div+尾部 16px svg）经合成 fixture 验证可识别，未新增猜测性分支；④ 新增 website-new-layout fixture/check（10 项 + 负对照），旧版 text-avatar 40 项等全部门禁继续通过。公开包 247987bytes/47文件，SHA256 `44bd9e8a013a552c5a2178ad09351ff92107bf62058f9200c790c7ebeeef4065`，latest=0.2.33。本机 desktop 装同内容 0.2.32 候选 `dd7e840eb566`。Git 改动未提交/未推送（等用户指令）。
 - 0.2.32 已发布 npm（2026-11-22）：① 「切换按钮」左右顺序互换开关——DSH 图标 `IconChevronsUpDownOutlineRegular` 旋转 90°、选中主题蓝、Tooltip「反转按钮位置」、偏好 `switchOrder`（默认 CHAT 左/HARNESS 右，点选即时持久化、取消恢复）；② 标签输入框顺序随按钮互换，快捷键改为位置语义——设置区固定左/右，左侧快捷键切左侧显示模式、右侧切右侧模式（未反转左→CHAT/右→HARNESS，反转后左→HARNESS/右→CHAT，新增 `shortcutTarget`）；③ Chat 设置错误提示与分割线间距统一、顺序图标移到「切换按钮」标题后。含 0.2.31/0.2.30/0.2.29/0.2.28/0.2.27 全部内容。验证：presentation 97、shortcut-capture、shortcuts 单测、全部门禁/构建 39 产物通过；公开包 247992bytes/47文件，SHA256 `e8f2fa8b35e52e78a03ed5844293cb4e0e68134c841a04fbf31890c825258b7f`，latest=0.2.32。本机 desktop 装同内容 0.2.31 候选 `6139fc6118c4`。Git 改动未提交/未推送（等用户指令）。
 - 0.2.31 已发布 npm（2026-11-16）：① 快捷键保存修复——`setSwitchPreference` 按字段分流校验（`validSwitchPreference`：快捷键走 `validShortcut`，不再被文字标签宽度限制误伤）；② 快捷键字段对齐 DSH——矩形框（34px/12px 圆角/左侧前缀+分割线）、官方 `ShortcutKeys` 键帽、点击后框内展开恢复默认/移除/录制、编辑态隐藏前缀/分割线、提示只在录制按钮内。含 0.2.30/0.2.29/0.2.28/0.2.27 全部内容。验证：shortcut-capture 32、presentation 88、sidebar-rows 56、sidebar-022 70、sidebar-scroll 5、website-text-avatar 40+负对照、全部门禁/负对照/构建 39 产物通过；公开包 247232bytes/47文件，SHA256 `4f78f8e6c2306bbaedff5841ef7243d3cb8bb7946f84891fd5b95113c15de48d`，latest=0.2.31。本机 desktop 装同内容 0.2.30 候选 `929df9534e40`。Git 改动未提交/未推送（等用户指令）。
@@ -55,14 +56,14 @@
 
 ## 版本、发布与 Git 规则
 
-- **版本号只在 npm 发布时按顺序递增**（第三段，如已发布 0.2.23 → 下次发布 0.2.24）；开发/候选阶段不因每次改动提升 `package.json` 版本；同一发布批次包含多个修复也只递增一次；纯分析/未发布改动不增号。
+- **版本号只在 npm 发布时递增**：自 0.3.0 起插件**主版本跟随 DSH 主版本**（DSH 0.3.x → 插件 0.3.x；同一 DSH 主版本线内的修复递增第三段，如 0.3.0 → 0.3.1）；对外发布的版本号在发布时才更新 `package.json`，开发/候选阶段不因改动升号；同一发布批次包含多个修复也只递增一次。
 - **npm 发布**必须：用户先确认成果 + 当轮明确发布指令。发布前同步中英 README 的发布版与安装示例、必要时更新兼容说明；流程为 `pnpm release:prepare` → 打包 → 用**临时** npm 配置网页登录并发布 → 校验 `latest`/公开 tarball 字节 → logout 并按绝对路径删除临时配置（不改 `~/.npmrc`）。历史发布记录见 worklog。
 - **Git 默认不动**：代码/文档修改先留在工作区，不自动 `git commit` 或 `git push`；只有用户明确要求“提交/推送”时才执行，把当时工作区的完整改动作为一个版本提交（或按用户指定范围），不 force、不建 tag。未提交改动跨轮次保留，不得擅自清理或提交。
 - 发布授权不自动延续；后续修复从新版本号开始，不覆盖已发布版本。
 
 ## 兼容与官方依据
 
-- engine 与 3 个 DSH peers 同值：`0.2.0-rc.2 || >=0.2.1-rc.1 <0.2.2-0 || >=0.2.2-rc.1 <0.2.3-0`。不要写成裸 `<0.2.3`（官方按 `includePrerelease` 语义会误放行 0.2.3 预发）。
+- engine 与 3 个 DSH peers 同值：`>=0.2.0-rc.1 <0.2.1-0 || >=0.2.1-rc.1 <0.2.2-0 || >=0.2.2-rc.1 <0.2.3-0 || >=0.3.0-rc.1 <0.3.1-0`。不要写成裸 `<0.2.3` / `<0.3.1`（官方按 `includePrerelease` 语义会误放行预发版本）。
 - 升级/适配时以官方精确版本分发与类型为准（本机 `app.asar` 为真实归档，需按头部解析读取，禁止整包 grep），参考包存于 ignored `artifacts/`。没有 live Cordis Inspect 时，只能记录静态证据 + 合成/Node 回归，**不得写成实机验收**。
 - 不改宿主安装包、不覆写核心状态；插件只通过官方 Slot/服务与限定的公开 DOM 适配实现。
 

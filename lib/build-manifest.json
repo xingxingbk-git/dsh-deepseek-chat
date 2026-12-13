@@ -1,14 +1,14 @@
 {
   "format": 1,
   "name": "dsh-deepseek-chat",
-  "version": "0.2.33",
+  "version": "0.3.0",
   "inputs": {
     "assets/icon.svg": "8ea4f1d75f655c24e7f42fd5ed76763872d2c2c9d0661e14d64bcbc4dc5f84c8",
     "cordis.patch.yml": "d68da47a95a1800cbc29de786bf910d7327564715c13935760e485ee7408bb51",
     "locale/en.json": "6d19d51c165989b137cc022b6ae769c1a2f073fc7376d8c99f10c39e8b8fa2da",
     "locale/zh-CN.json": "c35029bd9b9eff7e6c2662daa8a28c3ab819af81376644fd535bb57624186e76",
-    "package.json": "f8edfd5a1d778af51e04762886b58bbdd7ae0eab463a0bdefc307deeb81df511",
-    "pnpm-lock.yaml": "b47388509b9a3dde4e96b0b08dca43973024282e1fae4340ff7728cab002a410",
+    "package.json": "06e2b2f18293ed6230a6affde89e420401416968658c2e8457ba1c814af50042",
+    "pnpm-lock.yaml": "c2d1eb6fdd9eba61e700bc61017bff279df8abb19380a5475d17483f154af08b",
     "scripts/build.mjs": "a3fcbb7d8dad12706be8e8eb0bd2ce15023d3e087aab3d775bf90fc85e163f74",
     "scripts/check-artifact.mjs": "6fec38fb74e41dfeacef7147280c69854087d0665747d7d65137cc98f9dc673b",
     "scripts/check-distribution.mjs": "8757f1707ae1c2fd95b6eddfce127b065e36a0bbe31effef107a9b5318c87de7",
@@ -30,7 +30,7 @@
     "src/settings-icon.ts": "a7a02490e93570741f938ec2a874b37e383b8521abf5cca2e2def199c6093f91",
     "src/shortcuts.ts": "004f1be3ebddc68612bb7527757748bfa4940c4ee9a1e07283464a3b2f0715f7",
     "src/sidebar-adapter.ts": "2f7d5136a1f2aa732b3a9b767f7a040bff4322dbdda8fa5509ded547a7eceb94",
-    "src/styles.ts": "9de7763347b51be86604e339e87992e81b0b089b10db329b4a8cbbb16fd03452",
+    "src/styles.ts": "f0f3107b1871490c720f5589bbce42bd6754cb697776cf689d7af652d19126c9",
     "src/surface-clip.ts": "8a8cd5bb5de919390c6f167a64906b37a8bdad33edb8a47fc77aca52070ca7f5",
     "src/ui.tsx": "ff3630e2892c901cd8969151cf3b287aafd1f443fa9d8b31a20a5218a7a2c78b",
     "src/web-surface.tsx": "897251d7d24387eb0b739fb2de5c5600567a19a4df87ddac3ca93058748040e1",
@@ -55,7 +55,7 @@
     "tsconfig.json": "1ad0b3b39537564a180dc7f4084ceb3098b567f509320c77d71bc37aaf4f1879"
   },
   "artifacts": {
-    "lib/client.js": "e27e6354439fc0a97f5f154afdc9291dc7866ae0c81b989ad808c179cc716f17",
+    "lib/client.js": "01d7fb12b2655efd9658024e9edae29576d3dcd5adb98adbebb66e14a273c692",
     "lib/index.js": "0644e55eae8513ffa9410fc9c62d6441eaae828a79b812e498b38428c6975b7a",
     "lib/types/authorization.d.ts": "130649eed3635e75c3f50c13de93c52440a27f1b88136ab2297552570c013d49",
     "lib/types/client.d.ts": "a79702d5d86c75e81f1e954b3e9f4a562a6b3082d68d798d6a1b37bd41b908a7",

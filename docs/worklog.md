@@ -30,6 +30,18 @@ rc.3 把新会话按钮包进 newSessionRow 并由 `sidebar.session.action`（ho
 
 侧边栏根 top 容差 32→48；紧凑匿名图标按钮 20→14；新版账号行（div[tabindex=0]+头像div+昵称div+尾部svg）经合成 fixture 验证可识别；新增 check-website-new-layout（10 项+负对照）；旧版 text-avatar 40 项等回归通过；候选 dd7e840eb566（247989bytes/47文件）已装。未提交/未发布（下次 0.2.33）。
 
+## 2026-12-13 修复 DSH 0.3 品牌行裁切
+
+0.3 品牌行改 flex（logoRow flex + brand flex:1/overflow hidden），插件品牌填充规则被壳样式覆盖导致词标被裁；品牌规则加 !important 收紧（brand 不收缩/identity+name 撑满/wordmark 固定 102/host 占剩余），新增 0.3 品牌行 fixture（2 项），presentation 99 项等通过；候选 85b232fcd98e（248036bytes/47文件）已装。待重启确认；未发布（下次 0.2.34）。
+
+## 2026-12-13 发布 npm 0.3.0
+
+发布 0.3.0（插件主版本跟随 DSH 0.3；首个支持 DSH 0.3.0-rc.1）：engine/peers 加 0.3.0 线、SDK 升 0.3.0-rc.1/cordis 4.2.0/schemastery 3.20.0、slots/client 门面适配、0.3 侧栏品牌行裁切修复、README 兼容范围与 AGENTS 版本规则更新。网页登录+2FA；公开 tarball 与正式包逐字节一致（248068bytes/47文件，SHA256 72973f96f3753bf3197c252f79801da3ceb82488638ef2f6fd8cb80752c3a74e），latest/dist-tags=0.3.0；临时凭据 logout、目录清理、PTY 关闭。本机装内容等同候选 85b232fcd98e（0.2.33 版本号）。DSH 0.3.0-rc.1 实机确认品牌行修复；Git 未提交/未推送。
+
+## 2026-12-13 适配 DSH 0.3.0-rc.1（未发布）
+
+engine/peers 增加 0.3.0 线；devDeps 升 0.3.0-rc.1、cordis 4.2.0、schemastery 3.20.0；check-sdk-contracts 适配 0.3 的 slots/client 门面（VM 加载 + queueMicrotask），11 项通过；compat 覆盖 0.3.0 线；tsc/全部门禁在 0.3.0-rc.1 下通过；lib 重建；候选 0b2f15b28c85（248002bytes/47文件）已装 desktop。实机验收待重启；未发布（下次 0.2.34）。
+
 ## 2026-11-26 发布 npm 0.2.33
 
 发布 0.2.33（兼容 DeepSeek 新版页面结构 issue #29：侧边栏根 top 容差 32→48、紧凑匿名按钮 20→14、新版账号行合成 fixture 验证、新增 website-new-layout 10 项+负对照）：网页登录+2FA（前两次 404/403 超时失败，重新生成链接后成功）；公开 tarball 与正式包逐字节一致（247987bytes/47文件，SHA256 44bd9e8a013a552c5a2178ad09351ff92107bf62058f9200c790c7ebeeef4065），latest/dist-tags=0.2.33；临时凭据 logout、目录清理、PTY 关闭。本机装内容等同候选 dd7e840eb566（0.2.32 版本号）。新版页面待作者/新版用户实测；Git 未提交/未推送。

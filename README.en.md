@@ -10,7 +10,7 @@
 
 DeepSeek Chat is a **DSH Desktop plugin**: choose **CHAT** to use the real [DeepSeek Chat website](https://chat.deepseek.com/) inside DSH, and **HARNESS** to return to your previous workspace. The website keeps its own sign-in; the plugin never reuses your DSH account.
 
-Current release **0.2.33** · Built for **DSH Desktop** · The website follows DSH language, appearance and text size.
+Current release **0.3.0** · Built for **DSH Desktop** · The website follows DSH language, appearance and text size.
 
 ## Highlights
 
@@ -54,13 +54,13 @@ Two typical cases:
 Enter in the DSH plugin installer:
 
 ```text
-dsh-deepseek-chat@0.2.33
+dsh-deepseek-chat@0.3.0
 ```
 
 Or use the CLI:
 
 ```bash
-dsh plugin --profile desktop add dsh-deepseek-chat@0.2.33
+dsh plugin --profile desktop add dsh-deepseek-chat@0.3.0
 ```
 
 ### From GitHub
@@ -78,7 +78,7 @@ Requires Git on the machine; on Windows install [Git for Windows](https://git-sc
 ### From a local package
 
 ```bash
-dsh plugin --profile desktop add /absolute/path/dsh-deepseek-chat-0.2.33.tgz
+dsh plugin --profile desktop add /absolute/path/dsh-deepseek-chat-0.3.0.tgz
 ```
 
 **Fully quit and reopen DSH** after installing or updating. Replace `desktop` with your profile name when using another profile.
@@ -157,7 +157,7 @@ The plugin never stores passwords, cookies or message bodies, never reads tokens
 
 ## Compatibility
 
-Works with the latest **DSH Desktop 0.2.2 release line** (RCs and stable releases). DSH 0.2.3+ requires re-adaptation.
+Works with the **DSH Desktop 0.2.2 release line** (RCs and stable releases) and **0.3.0-rc.1**. Plugin 0.3.x targets the DSH 0.3 line; DSH 0.3.1+ or 0.4 requires re-adaptation.
 
 ## Uninstall
 

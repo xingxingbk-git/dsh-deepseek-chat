@@ -60,6 +60,23 @@ DSH 更新到 0.2.2-rc.3 后出现兼容提示（侧栏结构变化，CHAT 顶�
 - 账号行：现有「文本头像」分支（`div[tabindex=0]` + 首子元素头像 + 昵称叶子 + 尾部 16px svg）在新版结构 fixture 下可识别（头像为无子元素 div、昵称 div、尾部 ds-icon svg），返回 nickname 与 authenticated；不新增猜测性分支；
 - 回归：新增 `tests/browser/website-new-layout.fixture.js` + `scripts/check-website-new-layout.mjs`（10 项：新版布局识别/账号昵称/不 fallback/侧边栏接管/匿名按钮行/两按钮仍识别/缺 New Chat 拒绝/缺账号行不冒认身份/紧凑 16px 按钮只点一次/重复探测不重复点击），并加 `--negative-control`（内存恢复 top<=32、按钮>=20 时 fixture 失败）；旧版 `check-website-text-avatar` 40 项、bootstrap/header/guest/links/sidebar-* 全部门禁继续通过。候选 `artifacts/dsh-deepseek-chat-0.2.32-dd7e840eb566.tgz`（247989 bytes/47 文件，0.2.32 版本号）已装 desktop。未提交/未发布（下次发布 0.2.33）；实测确认需等新版网页用户验证，不能写成实机验收。
 
+## 2026-12-13 0.3.0 已发布 npm
+
+发布 0.3.0（插件主版本开始跟随 DSH 主版本；首个支持 DSH 0.3.0-rc.1 的发布）：① engine/peers 增加 `>=0.3.0-rc.1 <0.3.1-0`（保留 0.2.0/0.2.1/0.2.2 线），devDependencies 的 DSH SDK 升至 0.3.0-rc.1、cordis 4.2.0、schemastery 3.20.0；② 0.3 renderer 的 `@deepseek-ai/dsh-client-ui-slots/client` 门面适配，`check-sdk-contracts` 11 项在 0.3.0-rc.1 下通过；③ 兼容性用例覆盖 0.3.0 线（rc.1 起、排除 0.3.1 预发）；④ 修复 0.3 侧栏品牌行裁切（品牌行规则加 `!important` 防壳样式覆盖、wordmark 固定 102/切换器不压缩，新增 0.3 品牌行 fixture）；⑤ README 中英更新发布版 0.3.0 与兼容范围（DSH 0.2.2 线 + 0.3.0-rc.1；0.3.1+/0.4 需重新适配）；AGENTS 版本规则改为“插件主版本跟随 DSH 主版本”。流程：临时 npm 配置网页登录 → 2FA → publish → 校验公开 tarball 与正式包**逐字节一致**（248068 bytes / 47 文件，SHA256 `72973f96f3753bf3197c252f79801da3ceb82488638ef2f6fd8cb80752c3a74e`）；latest/dist-tags=0.3.0；临时凭据 logout、目录删除、PTY 关闭。本机 desktop 装同内容候选 `85b232fcd98e`（0.2.33 版本号）。用户已在 DSH 0.3.0-rc.1 实机确认品牌行修复；Git 改动未提交/未推送（等用户指令）。
+
+## 2026-12-13 未发布改动：修复 DSH 0.3 侧边栏品牌行裁切
+
+用户反馈 DSH 0.3.0-rc.1 下侧栏品牌「deepseek」词标被裁切一半、切换按钮被挤压。原因：0.3 侧栏品牌行改为 flex 布局（`logoRow` 为 `display:flex;justify-content:flex-end;gap:8px;overflow:hidden`，`brand` 为 `flex:1;overflow:hidden`），插件原有的品牌填充规则（`[data-dsh-chat-brand-fill]`、host/wordmark）在相同优先级下被 0.3 后加载的壳样式覆盖，导致 brand 被压缩、词标被裁、host 被挤压。
+修复：品牌行关键规则加 `!important` 并收紧——brand 不收缩（`flex:0 0 auto;min-width:max-content;overflow:visible`）、identity/name 撑满且可收缩、wordmark 固定 102px 不缩、host 保持 `flex:1 1 auto` 占剩余（按钮测量逻辑不受影响）；新增 0.3 品牌行 fixture 场景（logoRow flex/justify-end/gap/overflow hidden + brand flex:1/overflow hidden + topStrip），断言词标完整 102、brand 宽度 ≥ 内容宽、切换器在行内且不压缩品牌。回归：presentation 99 项（新增 2 项）、sidebar-*/switcher/brand-notice/shortcuts 等通过；tsc、构建 39 产物通过。候选 `artifacts/dsh-deepseek-chat-0.2.33-85b232fcd98e.tgz`（248036 bytes/47 文件，0.2.33 版本号）已装 desktop。待用户重启 0.3.0-rc.1 实机确认；未发布（下次 0.2.34）。
+
+## 2026-12-13 未发布改动：适配 DSH 0.3.0-rc.1
+
+DSH 升级到 0.3.0-rc.1 后完成兼容适配（功能行为不变）：
+- `package.json`：engine 与 3 个 DSH peers 增加 `>=0.3.0-rc.1 <0.3.1-0`（保留 0.2.0/0.2.1/0.2.2 线）；devDependencies 的 DSH SDK 全部从 0.2.2-rc.1 升至 0.3.0-rc.1，cordis 4.1.0→4.2.0，schemastery 3.19.0→3.20.0（0.3 要求 `~4.2.0` / `~3.20.0`）；
+- 0.3 的 renderer 改为请求 `@deepseek-ai/dsh-client-ui-slots/client` 浏览器门面（0.2 请求 `@deepseek-ai/dsh-client-ui-slots`）：`check-sdk-contracts` 改为在 VM 中按壳的方式加载该门面（提供 `queueMicrotask`），共享模块列表加入 `/client`，11 项契约在 0.3.0-rc.1 下通过；
+- 兼容性用例改为覆盖 0.3.0 线（0.3.0-rc.1 起允许、0.3.0-rc.0 与 0.3.1 预发拒绝），`check-compatibility` 38 版本 × 4 范围对齐；
+- 验证：tsc、全部门禁/负对照（含 shortcuts/capture/presentation/brand-notice/sidebar-*/website-*/window-contracts/new-layout/title-stability/compat/sdk）在 0.3.0-rc.1 下通过；lib 重建 39 产物通过；候选 `artifacts/dsh-deepseek-chat-0.2.33-0b2f15b28c85.tgz`（248002 bytes/47 文件，0.2.33 版本号）已装 desktop。实机验收待用户重启 DSH 0.3.0-rc.1 后确认（核心：CHAT/HARNESS 切换、侧栏品牌/新会话、Chat 设置、快捷键、Toast、网页加载）。未发布（下次 0.2.34）。
+
 ## 2026-11-26 0.2.33 已发布 npm
 
 发布 0.2.33（兼容 DeepSeek 新版页面结构，issue #29）：① 侧边栏根识别 `isNavigationColumn` top 容差 32→48，覆盖新版页面侧边栏根 top=41（宿主 41px 标题栏/顶部栏）；② 紧凑导航匿名图标按钮尺寸下限 20→14，覆盖新版 16×16 匿名 div 按钮，仍要求同一行 3 个、无文本、SVG、左右顺序的完整结构证明；③ 新版账号行（`div[tabindex=0]` + 头像 div + 昵称 div + 尾部 16px svg）经合成 fixture 验证可识别（昵称、authenticated），未新增猜测性分支；④ 新增 `tests/browser/website-new-layout.fixture.js` + `scripts/check-website-new-layout.mjs`（10 项：布局识别/账号昵称/不 fallback/侧边栏接管/匿名按钮行/两按钮仍识别/缺 New Chat 拒绝/缺账号行不冒认身份/紧凑 16px 只点一次/重复探测不重复点击），`--negative-control` 通过；旧版 text-avatar 40 项、bootstrap/header/guest/links/sidebar-* 等全部门禁通过。流程：临时 npm 配置网页登录 → 2FA（前两次 404/403，重新生成链接后成功）→ publish → 校验公开 tarball 与正式包**逐字节一致**（247987 bytes / 47 文件，SHA256 `44bd9e8a013a552c5a2178ad09351ff92107bf62058f9200c790c7ebeeef4065`）；latest/dist-tags=0.2.33；临时凭据 logout、目录删除、PTY 关闭。本机 desktop 装同内容候选 `dd7e840eb566`（0.2.32 版本号）。新版页面最终实测需等 #29 作者/新版用户验证，不能写成实机验收。Git 改动未提交/未推送（等用户指令）。

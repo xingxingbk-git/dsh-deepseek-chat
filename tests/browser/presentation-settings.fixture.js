@@ -22,10 +22,16 @@ window.fixtureDone=(async()=>{
  }}
  bridge.attachSidebar=name=>{let adapter=adapters.get(name);if(!adapter){adapter=attachSidebarAdapter(name,()=>({chat:state.mode==='chat',canCreate:true}),()=>{});if(!adapter)throw Error('invalid synthetic native sidebar');adapters.set(name,adapter)}adapter.sync()}
  const h=React.createElement
- function SidebarFixture({id,width,button=false}){return h('div',{id,className:'fixture-sidebar',style:{width}},
-  h('div',{className:'fixture-logo-row','data-window-drag':true},h(button?'button':'div',{className:'fixture-brand'},h('div',{className:'fixture-brand-identity','aria-hidden':true},h('span',{className:'fixture-brand-icon'},h('svg',{width:24,height:24})),h('span',{className:'fixture-brand-name'},h('span',{'data-slot':'sidebar.brand.name',style:{display:'contents'}},h(DshChatBrandName,{bridge})))))),h('button',null,'Native new session'))}
- function App(){const snapshot=useDshChat(bridge);return h(React.Fragment,null,h('div',{id:'settings'},h(DshChatChatSettings,{bridge,close:()=>{}})),h(DshChatModeSelector,{bridge,state:snapshot}),h(SidebarFixture,{id:'sidebar-wide',width:420}),h(SidebarFixture,{id:'sidebar-narrow',width:192}),h(SidebarFixture,{id:'sidebar-windows',width:420,button:true}),h('div',{id:'public-settings-icon',style:{color:'rgb(24, 80, 128)'}},h(DshChatSettingsIcon,{size:24,active:true})),h('div',{id:'public-sidebar-leading'},h(DshChatLeadingControls,{bridge})))}
+ function SidebarFixture({id,width,button=false,layout='0.2'}){
+  const rowClass=layout==='0.3'?'native-logo-row-03':'fixture-logo-row',brandClass=layout==='0.3'?'native-brand-03':'fixture-brand',identityClass=layout==='0.3'?'native-brand-identity-03':'fixture-brand-identity',markClass=layout==='0.3'?'native-brand-mark-03':'fixture-brand-icon',nameClass=layout==='0.3'?'native-brand-name-03':'fixture-brand-name'
+  return h('div',{id,className:'fixture-sidebar',style:{width}},
+  layout==='0.3'?h('div',{className:'native-top-strip-03'}):null,
+  h('div',{className:rowClass,'data-window-drag':true},h(layout==='0.3'?'span':button?'button':'div',{className:brandClass},h('div',{className:identityClass,'aria-hidden':true},h('span',{className:markClass},h('svg',{width:24,height:24})),h('span',{className:nameClass},h('span',{'data-slot':'sidebar.brand.name',style:{display:'contents'}},h(DshChatBrandName,{bridge})))))),h('button',null,'Native new session'))}
+ function App(){const snapshot=useDshChat(bridge);return h(React.Fragment,null,h('div',{id:'settings'},h(DshChatChatSettings,{bridge,close:()=>{}})),h(DshChatModeSelector,{bridge,state:snapshot}),h(SidebarFixture,{id:'sidebar-wide',width:420}),h(SidebarFixture,{id:'sidebar-narrow',width:192}),h(SidebarFixture,{id:'sidebar-windows',width:420,button:true}),h(SidebarFixture,{id:'sidebar-new-03',width:260,layout:'0.3'}),h('div',{id:'public-settings-icon',style:{color:'rgb(24, 80, 128)'}},h(DshChatSettingsIcon,{size:24,active:true})),h('div',{id:'public-sidebar-leading'},h(DshChatLeadingControls,{bridge})))}
  const root=createRoot(document.querySelector('#fixtures'));flushSync(()=>root.render(h(App)));await tick()
+ const style03=document.createElement('style')
+ style03.textContent='#sidebar-new-03 .native-logo-row-03{display:flex;justify-content:flex-end;align-items:center;gap:8px;height:60px;padding:8px 0 8px 8px;box-sizing:border-box;overflow:hidden}#sidebar-new-03 .native-brand-03{min-width:0;flex:1;align-items:center;display:inline-flex;overflow:hidden}#sidebar-new-03 .native-brand-identity-03{display:inline-flex;align-items:center;gap:5px;min-width:0;height:24px}#sidebar-new-03 .native-brand-mark-03{flex:none;display:inline-flex}#sidebar-new-03 .native-brand-name-03{display:inline-flex;align-items:center;gap:6px;min-width:0;height:24px}#sidebar-new-03 .native-top-strip-03{height:52px}'
+ document.head.append(style03)
  const card=()=>document.querySelector('.dsh-chat-presentation-settings')
  const input=field=>card().querySelectorAll('input')[field==='chatLabel'?0:1]
  const save=()=>card().querySelector('.dsh-chat-label-save')
@@ -247,13 +253,16 @@ window.fixtureDone=(async()=>{
   const identity=document.querySelector('#sidebar-wide .fixture-brand-identity'),brand=identity.parentElement,seat=identity.querySelector('.fixture-brand-name')
   check('brand visual marking is independent of takeover acceptance',brand.getAttribute('data-dsh-chat-brand-fill')==='brand'&&identity.getAttribute('data-dsh-chat-brand-fill')==='identity'&&seat.getAttribute('data-dsh-chat-brand-fill')==='name')
   check('the fixed wordmark keeps its full width',Math.abs(document.querySelector('#sidebar-wide .dsh-chat-brand-wordmark').getBoundingClientRect().width-102)<.6)
+ const row03=document.querySelector('#sidebar-new-03 .native-logo-row-03'),brand03=row03.querySelector('.native-brand-03'),host03=row03.querySelector('.dsh-chat-brand-control-host')
+ check('a 0.3-style flex/overflow brand row keeps the full wordmark',Math.abs(row03.querySelector('.dsh-chat-brand-wordmark').getBoundingClientRect().width-102)<.6 && brand03.getBoundingClientRect().width>=24+5+102-1)
+ check('a 0.3-style switcher stays inside the row without compressing the brand',host03.getBoundingClientRect().right<=row03.getBoundingClientRect().right+1 && host03.querySelectorAll('.dsh-chat-modes button').length===2 && brand03.getBoundingClientRect().right<=host03.getBoundingClientRect().left+1)
   update({sidebarAdapted:false});await tick()
   const compactSelector=document.querySelector('#sidebar-wide .dsh-chat-modes')
   check('an unadapted shell demotes text pills to compact icons',compactSelector.querySelectorAll('button svg').length===2&&compactSelector.querySelectorAll('.dsh-chat-mode-label').length===0)
   update({sidebarAdapted:true});await tick()
   const nativeBrands=Array.from(document.querySelectorAll('[data-dsh-chat-brand-fill="brand"]'))
   flushSync(()=>root.unmount());for(const adapter of adapters.values())adapter.dispose()
-  check('disposing layout restores native brand attributes',nativeBrands.length===3 && nativeBrands.every(el=>!el.hasAttribute('data-dsh-chat-brand-fill')))
+  check('disposing layout restores native brand attributes',nativeBrands.length===4 && nativeBrands.every(el=>!el.hasAttribute('data-dsh-chat-brand-fill')))
   check('cleanup removes subscriptions',listeners.size===0)
  }catch(error){results.push({name:String(error.stack??error),passed:false})}
  document.querySelector('#results').textContent=JSON.stringify(results,null,2);return results

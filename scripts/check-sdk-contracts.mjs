@@ -10,7 +10,7 @@ import { Context } from '@deepseek-ai/cordis'
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const require = createRequire(import.meta.url)
 const pkg = JSON.parse(await readFile(path.join(root, 'package.json'), 'utf8'))
-const sdk = '0.2.2-rc.1'
+const sdk = '0.3.0-rc.1'
 for (const [name, version] of Object.entries(pkg.devDependencies)) {
   if (!name.startsWith('@deepseek-ai/dsh-')) continue
   assert.equal(version, sdk, `${name} must use the audited SDK`)
@@ -22,6 +22,16 @@ for (const [name, version] of Object.entries(pkg.devDependencies)) {
 const moduleKeys = ['react', 'react-dom', 'react-dom/client', 'react/jsx-runtime',
   '@deepseek-ai/dsh-client-ui-slots', '@deepseek-ai/cordis']
 const modules = new Map(await Promise.all(moduleKeys.map(async name => [name, await import(name)])))
+// 0.3 renderer requests the browser facade of the slots package; load it the
+// same way the shell does instead of importing the window-dependent file.
+let slotsClientRegistration
+vm.runInNewContext(await readFile(require.resolve('@deepseek-ai/dsh-client-ui-slots/client'), 'utf8'), {
+  window: { __ModuleLoader__: { load: value => { slotsClientRegistration = value } } },
+  queueMicrotask,
+})
+assert.equal(slotsClientRegistration.id, '@deepseek-ai/dsh-client-ui-slots')
+modules.set('@deepseek-ai/dsh-client-ui-slots/client',
+  slotsClientRegistration.factory(name => modules.get(name) ?? require(name)))
 let registration
 vm.runInNewContext(await readFile(require.resolve('@deepseek-ai/dsh-client-ui-renderer/client'), 'utf8'), {
   window: { __ModuleLoader__: { load: value => { registration = value } } },
